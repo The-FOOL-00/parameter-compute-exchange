@@ -1,0 +1,35 @@
+# Phase 0 acceptance smoke: 1.5B model, S1 k=16, mock-AIME items.
+# Same plan schema as the real Phase 1 pilot; only the items file is a mock so
+# the pipeline (manifest → sampling → extraction → scoring → resume) can be
+# verified end-to-end BEFORE the GPU box takes over. On the remote, replace
+# items with data/benchmarks/aime_2024/items.json and model names with configs.
+order: [mock_aime]
+seeds: [0]
+models:
+  - name: qwen2.5-1.5b
+    base_url: http://127.0.0.1:8000
+    serve_name: qwen2.5-1.5b
+    active_params: 1.5e+9           # for FLOPs accounting
+    backend: vllm                   # or llama
+    quantization: bf16              # or Q8_0 etc.
+benchmarks:
+  mock_aime:
+    items: data/benchmarks/mock_aime/items.json
+    family: boxed                   # answer extractor family (src/ptc/extract.py)
+    verifier: exact
+    prompt: |                      # frozen verbata from prompts/prompts.yaml — AIME variant
+      Solve the following math problem. Reason step by step, then give your final
+      answer as \boxed{...} on the last line.
+
+      {question}
+
+      Note: the answer is a single number.
+    max_tokens: 512
+cells:
+  default:
+    - strategy: s1
+      k: [16]
+      temperature: 0.7
+    - strategy: s2
+      k: [4]
+      verifier: exact

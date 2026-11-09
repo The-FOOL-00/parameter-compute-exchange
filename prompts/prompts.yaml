@@ -1,0 +1,70 @@
+# PROMPT BANK — status: DRAFT-A (calibration)
+# Guardrail: calibrate on HELD-OUT items only, then freeze verbatim before the
+# Phase 2 sweep. Frozen versions get `frozen: true` and a date; any later touch
+# is a protocol deviation for the Deviations appendix.
+
+math_boxed:
+  frozen: false
+  template: |
+    Solve the following math problem. Reason step by step, then give your final
+    answer as \boxed{...} on the last line.
+
+    {question}
+
+    Note: the answer is a single number.
+  max_tokens: 2048
+  family: boxed
+  note: TP-style instruction tuned for extract.boxed; AIME/MATH-500
+
+mcq_letter:
+  frozen: false
+  template: |
+    Answer the following multiple-choice question. Think briefly, then give your
+    final answer as "Answer: <letter>".
+
+    {question}
+
+    Choices:
+    {choices}
+  max_tokens: 1024
+  family: letter
+  note: GPQA-Diamond, MMLU-Pro, BBH letter tasks
+
+short_answer:
+  frozen: false
+  template: |
+    Answer the following question with the short factual answer only. No
+    explanation. The answer is a short phrase or name.
+
+    {question}
+
+    Final answer:
+  max_tokens: 256
+  family: short
+  note: SimpleQA, TriviaQA, NQ. S1 majority vote still applies; short answers
+        make vote collisions meaningful ONLY if answers are literal — validated
+        in extractor validation before trusting accuracy.
+
+code_gen:
+  frozen: false
+  template: |
+    Complete the following Python function. Output only the code, no prose.
+
+    {prompt}
+  max_tokens: 2048
+  family: exactish
+  verifier: tests
+  note: HumanEval+/MBPP+ — verification by unit-test execution (EvalPlus).
+
+refine_critique:
+  frozen: false
+  template: |
+    Critique your answer, then give a revised final answer.
+  note: helper message for S3 round loop (not a standalone benchmark prompt)
+
+budget_force_reasoning:
+  frozen: false
+  template: |
+    Use at most {tokens} tokens of thinking, then give your final answer as \boxed{...}.
+  note: S4 directive for R1-distill students (may be replaced by native
+        thinking-budget controls after bring-up; changes go to Deviations)

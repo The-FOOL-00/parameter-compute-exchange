@@ -1,0 +1,7 @@
+[
+  {"id": 1, "index": 0, "question": "Compute 6*7.", "gold": "42"},
+  {"id": 2, "index": 1, "question": "Compute 2+3.", "gold": "5"},
+  {"id": 3, "index": 2, "question": "Compute 9*6.", "gold": "54"},
+  {"id": 4, "index": 3, "question": "Compute 11*11.", "gold": "121"},
+  {"id": 5, "index": 4, "question": "Compute 100/4.", "gold": "25"}
+]

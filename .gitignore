@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Data & heavy artifacts — live on the remote 10.9 TB drive, never in git
+data/benchmarks/*
+!data/benchmarks/mock_aime/
+logs/
+*.gguf
+*.safetensors
+models/
+# Experiment outputs: summaries are committed, giant raws may be excluded selectively
+results/raw/*
+# But keep structure + summaries
+!results/.gitkeep
+# OS junk
+.DS_Store
+Thumbs.db
